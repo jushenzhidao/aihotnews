@@ -4,7 +4,7 @@
 name: aihotnews
 
 x-app: &app
-  image: ghcr.io/jushenzhidao/aihotnews:0.1.3
+  image: ghcr.io/jushenzhidao/aihotnews:0.1.4
   restart: unless-stopped
   environment:
     TZ: Asia/Shanghai
