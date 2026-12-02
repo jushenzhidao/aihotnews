@@ -10,7 +10,10 @@
 #                           冲突时保留本站（git checkout --ours <路径>），
 #                           但上游若给 site.ts 加了新的必填字段或新的配置机制，要手动补进来，
 #                           typecheck 会指出缺什么。
-#   apps/ packages/ scripts/ database/ tests/ docs/ deploy/ Dockerfile docker-compose.yml
+#   tests/、apps/web/tests/  也已经是本站资产：夹具里的分类、标签、实体都换成了财经行业。
+#                           冲突时保留本站；上游新增的测试文件整套取上游，但要在本站行业上重跑，
+#                           把示例行业的数据换掉（docs/customize.md 的做法）。
+#   apps/ packages/ scripts/ database/ modules/ docs/ deploy/ Dockerfile docker-compose.yml
 #                           引擎：取上游（git checkout --theirs <路径>）。
 #   industry/english.ts     跟 CATEGORIES 的 key 强绑定，上游加类别时两边都要改，
 #                           冲突后按新 key 补齐英文名，跑 tests/industry-english.standalone.test.ts。
@@ -53,18 +56,19 @@ fi
 echo "$CHANGED" | head -60
 echo "（共 $(echo "$CHANGED" | wc -l | tr -d ' ') 个文件）"
 
-OURS="$(echo "$CHANGED" | grep -E '^(site/|industry/)' || true)"
-ENGINE="$(echo "$CHANGED" | grep -vE '^(site/|industry/)' || true)"
+OURS_RE='^(site/|industry/|tests/|apps/web/tests/)'
+OURS="$(echo "$CHANGED" | grep -E "$OURS_RE" || true)"
+ENGINE="$(echo "$CHANGED" | grep -vE "$OURS_RE" || true)"
 echo
-echo "-- 落在本站行业包里的改动（合并时要留住我们的版本）--"
+echo "-- 本站资产（合并时留住我们的版本：site/ industry/ tests/）--"
 [ -n "$OURS" ] && echo "$OURS" || echo "（无）"
 echo
-echo "-- 落在引擎里的改动（直接取上游）--"
+echo "-- 引擎（直接取上游）--"
 [ -n "$ENGINE" ] && echo "$ENGINE" | head -40 || echo "（无）"
 
 if [ "${1:-}" = "--check" ]; then
   echo
-  echo "只检查，不做合并。上面出现 site/ 或 industry/ 的改动时，合并后要逐个人工确认。"
+  echo "只检查，不做合并。上面出现本站资产的改动时，合并后要逐个人工确认。"
   exit 0
 fi
 
