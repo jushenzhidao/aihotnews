@@ -35,6 +35,17 @@ export const PRESETS: Record<string, ModelPreset> = {
     service: "dashscope", model: "qwen3.8-flash", baseUrlEnv: "DASHSCOPE_BASE_URL", apiKeyEnv: "DASHSCOPE_API_KEY",
     extra: { enable_thinking: false }, jsonMode: true,
   },
+  // 本站的兜底：网关上的 Qwen3.8-Flash，与 default 同一地址和密钥，关掉思考让输出短而快。
+  // 只在 primary 超时/上游不可用时接管（providers/llm.ts 的 chatJson），不会因内容过滤而切换。
+  "qwen3.8-flash-fallback": {
+    service: "qwen", model: "Qwen3.8-Flash", baseUrlEnv: "LLM_BASE_URL", apiKeyEnv: "LLM_API_KEY",
+    extra: { enable_thinking: false }, jsonMode: true,
+    fallbackFor: {
+      prefilter: "default", score: "default", understand: "default", summarize: "default",
+      wording: "default", structure: "default", group: "default", groupReview: "default",
+      digest: "default", report: "default", translate: "default", feedback: "default",
+    },
+  },
   "mimo-v2.6-flash": {
     service: "mimo", model: "mimo-v2.6-flash", baseUrlEnv: "XIAOMI_MIMO_BASE_URL", apiKeyEnv: "XIAOMI_MIMO_API_KEY",
     extra: { thinking: { type: "disabled" } }, jsonMode: true,
