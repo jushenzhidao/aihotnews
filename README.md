@@ -1,3 +1,10 @@
+> **本站是「财经热点」**：基于 [AIHOT](https://github.com/KKKKhazix/AIHOT) 框架改造的财经 / 金融热点站。
+> 站点定制（站名、文案、品牌）在 `site/`，行业包（分类、主题、信源、提示词、门槛）在 `industry/`；
+> 同步上游用 `scripts/sync-upstream.sh`，发版由 `.github/workflows/release.yml` 在 push `main` 时自动递增 patch。
+> 部署：`node scripts/init-env.ts --llm-key <key>` 后 `docker compose up -d --build`。以下为框架原始说明。
+
+---
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.png">
