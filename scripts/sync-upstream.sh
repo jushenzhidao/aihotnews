@@ -46,6 +46,10 @@ echo "（共 $COUNT 个提交）"
 echo
 echo "== 上游改了哪些文件 =="
 CHANGED="$(git --no-pager diff --name-only "$BASE..upstream/main")"
+if [ -z "$CHANGED" ]; then
+  echo "（上游没有新改动）"
+  exit 0
+fi
 echo "$CHANGED" | head -60
 echo "（共 $(echo "$CHANGED" | wc -l | tr -d ' ') 个文件）"
 
