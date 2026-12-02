@@ -1,0 +1,166 @@
+# 自动发版：push 到 main 自增 patch；人工推 v*.*.* 按该 tag 发布；workflow_dispatch 补发已有 tag。
+#
+# 只产出 GitHub Release（tag + changelog），不附构建产物：本站是 Docker 部署的服务端应用，
+# apps/web/build 不能独立运行，部署仍是在服务器上按 tag 执行 docker compose up -d --build。
+# 重活（PostgreSQL、后端测试、冒烟、Docker 起站）在 check.yml 里；这里只加一道类型门禁，避免重复 25 分钟。
+# 与仓库既有约定一致：只用 GitHub 官方 action，按完整 commit SHA 固定。
+name: Release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v[0-9]*.[0-9]*.[0-9]*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "要补发的 tag（必须已存在）"
+        required: true
+
+permissions:
+  contents: write
+
+# 同一分支/同一 tag 的发版串行执行：并发会让两个进程读到同一个最新 tag，各自自增成两个版本。
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    # 逃生阀 + 自我触发兜底。workflow_dispatch 没有 head_commit，用 || '' 兜底。
+    if: ${{ github.actor != 'github-actions[bot]' && !contains(github.event.head_commit.message || '', '[skip release]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # 三种入口各取各的 ref：补发取 inputs.tag；tag 推送取该 tag；push main 取 github.sha（分支指针会移动）。
+          ref: ${{ inputs.tag || (startsWith(github.ref, 'refs/tags/') && github.ref || github.sha) }}
+          # 浅克隆拿不到历史 tag，版本号会永远从 v0.0.1 起算。
+          fetch-depth: 0
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: 门禁：安装与类型
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          npm run typecheck
+
+      - name: 解析版本
+        id: ver
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+
+          if [ -n "${INPUT_TAG:-}" ]; then
+            MODE=tag; TAG="$INPUT_TAG"; END="$TAG"
+          elif [ "${REF#refs/tags/}" != "$REF" ]; then
+            MODE=tag; TAG="${REF#refs/tags/}"; END="$TAG"
+          else
+            MODE=auto; END=HEAD
+          fi
+
+          # 只认 v 开头的语义化 tag，排除 upstream-base-… 这类基线标记。
+          PREV="$(git tag -l 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n1 || true)"
+
+          if [ "$MODE" = auto ]; then
+            if [ -z "$PREV" ]; then
+              TAG="v0.0.1"
+            else
+              CORE="${PREV#v}"; MAJOR="${CORE%%.*}"; REST="${CORE#*.}"
+              MINOR="${REST%%.*}"; PATCH="${REST#*.}"
+              PATCH="${PATCH%%[-+]*}"   # v1.2.3-rc.1 会打断算术，先剥后缀
+              TAG="v${MAJOR}.${MINOR}.$((PATCH + 1))"
+            fi
+            BASE="$PREV"
+            # 幂等：HEAD 已经是最新版本 tag（例如先推 tag 再推 main）就不重复发版。
+            if [ -n "$PREV" ] && [ "$(git rev-list -1 "$PREV")" = "$(git rev-parse HEAD)" ]; then
+              echo "skip=1" >> "$GITHUB_OUTPUT"
+              echo "HEAD 已由 $PREV 发布，跳过"
+            else
+              echo "skip=0" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            # tag 模式：取该 tag 之前最近的一个版本 tag 作为 changelog 起点。
+            BASE="$(git describe --tags --abbrev=0 --match 'v[0-9]*.[0-9]*.[0-9]*' "${TAG}^" 2>/dev/null || true)"
+            echo "skip=0" >> "$GITHUB_OUTPUT"
+          fi
+
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "base=$BASE" >> "$GITHUB_OUTPUT"
+          echo "end=$END" >> "$GITHUB_OUTPUT"
+          echo "模式 $MODE：$TAG（起点 ${BASE:-<无>}）"
+
+      - name: 生成 changelog
+        if: steps.ver.outputs.skip != '1'
+        env:
+          BASE: ${{ steps.ver.outputs.base }}
+          END: ${{ steps.ver.outputs.end }}
+          TAG: ${{ steps.ver.outputs.tag }}
+        run: |
+          set -euo pipefail
+          if [ -n "$BASE" ]; then
+            RANGE="${BASE}..${END}"
+            LIMIT=""
+          else
+            RANGE="$END"
+            LIMIT="--max-count=50"   # 首个 release 只取最近 50 条，避免整部历史塞进正文
+          fi
+
+          {
+            echo "## 变更"
+            echo
+            git log "$RANGE" $LIMIT --no-merges --pretty='- %s (%h)' || true
+            if [ -n "$BASE" ]; then
+              echo
+              echo "**完整对比**：https://github.com/${GITHUB_REPOSITORY}/compare/${BASE}...${TAG}"
+            fi
+          } > release-notes.md
+
+          # 没有任何提交时给一行说明，避免 Release 正文空白。
+          if ! grep -q '^- ' release-notes.md; then
+            printf -- '- 无代码变更\n' >> release-notes.md
+          fi
+          cat release-notes.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 创建 tag（仅自动模式）
+        if: steps.ver.outputs.mode == 'auto' && steps.ver.outputs.skip != '1'
+        env:
+          TAG: ${{ steps.ver.outputs.tag }}
+        run: |
+          set -euo pipefail
+          # runner 没有全局 git 身份，annotated tag 会以 exit 128 失败。
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            if [ "$(git rev-list -1 "$TAG")" != "$(git rev-parse HEAD)" ]; then
+              echo "::error::tag $TAG 已存在于另一个提交（并发或有人手打了同一版本），停止"
+              exit 1
+            fi
+            echo "tag $TAG 已存在且指向本次提交，按断点续跑处理"
+          else
+            git tag -a "$TAG" -m "$TAG"
+            git push origin "refs/tags/$TAG"
+          fi
+
+      - name: 创建 GitHub Release
+        if: steps.ver.outputs.skip != '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.ver.outputs.tag }}
+        run: |
+          set -euo pipefail
+          # 幂等：改用 workflow 后补跑同一个 tag 时不因 already exists 变红。
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG 已存在，跳过创建"
+            exit 0
+          fi
+          gh release create "$TAG" --title "$TAG" --notes-file release-notes.md --verify-tag
+          echo "已发布 $TAG"
