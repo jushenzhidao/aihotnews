@@ -4,7 +4,7 @@
 |---|---|
 | 机器 | ai-prod（210.121.44.245，x86_64） |
 | 服务目录 | `/opt/aihotnews/` |
-| 镜像 | `ghcr.io/jushenzhidao/aihotnews:0.1.2`（由 GitHub Release 产出，钉版本） |
+| 镜像 | `ghcr.io/jushenzhidao/aihotnews:0.1.3`（由 GitHub Release 产出，钉版本） |
 | 容器 | db / setup（迁移+导入信源，跑完退出）/ api / worker / web |
 | 宿主端口 | `127.0.0.1:39700`（只绑回环，公网走宿主机 nginx） |
 | 公网入口 | `https://caijing.1task.cn`（:80 一律 301） |
