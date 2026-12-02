@@ -2,337 +2,297 @@
   "groups": [
     {
       "key": "company",
-      "name": "公司与模型",
-      "blurb": "追踪重点公司的模型发布、产品变化与动向"
+      "name": "机构与公司",
+      "blurb": "追踪央行、监管与重点公司的政策、业绩和资本动作"
     },
     {
       "key": "field",
-      "name": "技术方向",
-      "blurb": "按技术方向深挖：Agent、多模态、具身智能……"
+      "name": "市场与资产",
+      "blurb": "按资产看：A股、港股、美股、债券、外汇、黄金、加密资产……"
     },
     {
       "key": "genre",
       "name": "内容类型",
-      "blurb": "按内容形式看：新模型、论文、教程、观点……"
+      "blurb": "按内容形式看：宏观数据、财报、货币政策、监管处罚……"
     }
   ],
   "topics": [
     {
-      "slug": "openai",
-      "name": "OpenAI / ChatGPT",
+      "slug": "pboc",
+      "name": "中国人民银行",
       "group": "company",
-      "entityId": "openai",
-      "definition": "GPT 系列模型、ChatGPT、Sora 的最新动作，以及 OpenAI 的战略与人事变化。"
-    },
-    {
-      "slug": "anthropic",
-      "name": "Anthropic / Claude",
-      "group": "company",
-      "entityId": "anthropic",
-      "definition": "Claude 模型和 Claude Code 的更新，以及 Anthropic 在安全研究与商业上的动向。"
-    },
-    {
-      "slug": "google",
-      "name": "Google / Gemini",
-      "group": "company",
-      "entityId": "google",
+      "entityId": "pboc",
       "aliases": [
-        "DeepMind"
+        "央行",
+        "人民银行"
       ],
-      "definition": "Gemini、Veo 等模型进展，DeepMind 前沿研究，以及 Google 各条产品线的 AI 更新。"
+      "definition": "货币政策操作、利率与存准调整、金融稳定报告、官员表态，以及人民币国际化的最新动作。"
     },
     {
-      "slug": "deepseek",
-      "name": "DeepSeek",
+      "slug": "fed",
+      "name": "美联储",
       "group": "company",
-      "entityId": "deepseek",
-      "definition": "深度求索的新模型、开源权重、技术报告，以及 API 价格与服务动态。"
+      "entityId": "fed",
+      "aliases": [
+        "FOMC",
+        "Federal Reserve"
+      ],
+      "definition": "FOMC 决议、点阵图与官员讲话、缩表扩表节奏，以及美国利率路径对全球资产的影响。"
     },
     {
-      "slug": "qwen",
-      "name": "千问 Qwen",
+      "slug": "csrc",
+      "name": "证监会",
       "group": "company",
-      "entityId": "qwen",
-      "definition": "阿里千问 Qwen 从旗舰到端侧小模型的各代发布与开源动态。"
+      "entityId": "csrc",
+      "aliases": [
+        "中国证监会"
+      ],
+      "definition": "发行与再融资规则、市场监管动作、行政处罚与立案调查，以及资本市场改革进展。"
     },
     {
-      "slug": "kimi",
-      "name": "月之暗面 / Kimi",
+      "slug": "mof",
+      "name": "财政部",
       "group": "company",
-      "entityId": "kimi",
-      "aliases": ["Kimi / 月之暗面"],
-      "definition": "月之暗面的 Kimi 产品迭代、K 系列开源模型与长文本能力进展。"
+      "entityId": "mof",
+      "definition": "财政收支、国债与地方债发行、减税降费与财政政策取向。"
     },
     {
-      "slug": "minimax",
-      "name": "MiniMax",
+      "slug": "nbs",
+      "name": "国家统计局",
       "group": "company",
-      "entityId": "minimax",
-      "definition": "MiniMax 的 M 系列模型、语音和音视频生成能力，以及开源与商业化动作。"
+      "entityId": "nbs",
+      "aliases": [
+        "统计局"
+      ],
+      "definition": "GDP、CPI、PPI、社零、投资与工业增加值等官方经济数据的发布与解读。"
     },
     {
-      "slug": "zhipu",
-      "name": "智谱 GLM",
+      "slug": "ecb",
+      "name": "欧洲央行",
       "group": "company",
-      "entityId": "zhipu",
-      "definition": "智谱 GLM 系列的新模型与开源发布，重点看编程、推理和商业化进展。"
+      "entityId": "ecb",
+      "definition": "欧央行利率决议、购债与缩表安排，以及欧元区通胀与增长判断。"
     },
     {
-      "slug": "xai",
-      "name": "xAI / Grok",
+      "slug": "sec",
+      "name": "美国 SEC",
       "group": "company",
-      "entityId": "xai",
-      "definition": "马斯克旗下 xAI 的 Grok 模型迭代、算力集群建设，以及与 X 平台的整合。"
-    },
-    {
-      "slug": "meta",
-      "name": "Meta / Llama",
-      "group": "company",
-      "entityId": "meta",
-      "definition": "Meta 推出的 Llama、Muse 等模型，以及超级智能实验室和 Meta AI 产品动向。"
-    },
-    {
-      "slug": "microsoft",
-      "name": "Microsoft / Copilot",
-      "group": "company",
-      "entityId": "microsoft",
-      "definition": "微软 Copilot 全线产品、Azure AI 云服务，以及与 OpenAI 合作的最新动向。"
+      "entityId": "sec",
+      "aliases": [
+        "SEC"
+      ],
+      "definition": "美国证券监管规则、执法行动、上市公司披露要求与加密资产监管口径。"
     },
     {
       "slug": "nvidia",
-      "name": "NVIDIA 英伟达",
+      "name": "英伟达",
       "group": "company",
       "entityId": "nvidia",
-      "definition": "英伟达的新一代 GPU、CUDA 软件生态、机器人平台，以及 AI 算力供需变化。"
+      "definition": "英伟达财报、数据中心与算力订单、供应链与出口限制，以及它对科技股估值的影响。"
     },
     {
-      "slug": "hugging-face",
-      "name": "Hugging Face",
+      "slug": "apple",
+      "name": "苹果",
       "group": "company",
-      "entityId": "hugging-face",
-      "definition": "Hugging Face 社区里最受关注的开源模型、数据集、工具和榜单变化。"
+      "entityId": "apple",
+      "definition": "苹果财报、供应链与产品周期、回购与分红，以及监管与诉讼进展。"
     },
     {
-      "slug": "cursor",
-      "name": "Cursor",
+      "slug": "tesla",
+      "name": "特斯拉",
       "group": "company",
-      "entityId": "cursor",
-      "definition": "Cursor 编辑器与编程 Agent 的功能迭代、自研模型和订阅定价变化。"
+      "entityId": "tesla",
+      "definition": "特斯拉交付与财报、价格策略、自动驾驶与储能业务，以及马斯克相关的资本动作。"
     },
     {
-      "slug": "openrouter",
-      "name": "OpenRouter",
+      "slug": "alibaba",
+      "name": "阿里巴巴",
       "group": "company",
-      "entityId": "openrouter",
-      "definition": "OpenRouter 上的热门新模型、接口价格变化与开发者真实调用排行。"
+      "entityId": "alibaba",
+      "aliases": [
+        "阿里"
+      ],
+      "definition": "阿里财报、电商与云业务、回购与分拆，以及中概股相关的监管与资金动向。"
     },
     {
-      "slug": "agent",
-      "name": "Agent 智能体",
+      "slug": "tencent",
+      "name": "腾讯",
+      "group": "company",
+      "entityId": "tencent",
+      "definition": "腾讯财报、游戏与广告收入、投资组合与回购，以及港股资金面变化。"
+    },
+    {
+      "slug": "berkshire",
+      "name": "伯克希尔",
+      "group": "company",
+      "entityId": "berkshire",
+      "aliases": [
+        "巴菲特",
+        "Berkshire Hathaway"
+      ],
+      "definition": "伯克希尔的持仓变动、现金与回购、股东大会，以及巴菲特与接班人的表态。"
+    },
+    {
+      "slug": "jpmorgan",
+      "name": "摩根大通",
+      "group": "company",
+      "entityId": "jpmorgan",
+      "definition": "摩根大通财报与业务指引、投行与交易收入，以及美国大型银行体系的经营风向。"
+    },
+    {
+      "slug": "a-shares",
+      "name": "A股",
       "group": "field",
       "tags": [
-        "Agent"
+        "A股"
       ],
-      "definition": "能自己拆任务、调工具、把活干完的智能体，涵盖 Claude Code、Manus 等产品、框架与评测。"
+      "definition": "沪深两市的大盘、板块与资金面变化，包括北向资金、两融与成交结构。"
     },
     {
-      "slug": "coding",
-      "name": "AI 编码",
+      "slug": "hong-kong-stocks",
+      "name": "港股",
       "group": "field",
       "tags": [
-        "编码"
+        "港股"
       ],
-      "definition": "AI 编程助手、Vibe Coding 实践、代码模型评测，以及软件开发方式的变化。"
+      "definition": "恒生指数与港股板块、南向资金、IPO 与中概股回流的最新动态。"
     },
     {
-      "slug": "reasoning",
-      "name": "推理能力",
+      "slug": "us-stocks",
+      "name": "美股",
       "group": "field",
       "tags": [
-        "推理"
+        "美股"
       ],
-      "definition": "主打先思考再作答的推理模型、思维链方法，以及数学与逻辑评测上的突破和争议。"
+      "definition": "美股大盘、科技股与财报季，以及美联储政策对估值和资金流的影响。"
     },
     {
-      "slug": "multimodal",
-      "name": "多模态",
+      "slug": "bonds",
+      "name": "债券",
       "group": "field",
       "tags": [
-        "多模态"
+        "债券"
       ],
-      "definition": "文字之外的图像理解、图文混排以及音视频输入输出模型与产品进展。"
+      "definition": "国债收益率、信用债与城投债、央行流动性操作，以及债市杠杆与违约风险。"
     },
     {
-      "slug": "image-gen",
-      "name": "图像生成",
+      "slug": "forex",
+      "name": "外汇",
       "group": "field",
       "tags": [
-        "图像生成"
+        "外汇"
       ],
-      "definition": "文生图模型更新、修图与图像编辑能力，以及主流 AI 绘画创作工具。"
+      "definition": "人民币与主要货币汇率、中间价与外汇储备，以及跨境资金流动和结售汇变化。"
     },
     {
-      "slug": "video",
-      "name": "AI 视频",
+      "slug": "commodities",
+      "name": "大宗商品",
       "group": "field",
       "tags": [
-        "视频"
+        "大宗商品"
       ],
-      "definition": "文生视频模型、AI 视频编辑工具，以及影视和短片创作的新玩法。"
+      "definition": "原油、工业金属、农产品与运费的价格和供需变化，以及它们对通胀与产业链的传导。"
     },
     {
-      "slug": "voice",
-      "name": "语音与音频",
+      "slug": "gold",
+      "name": "黄金",
       "group": "field",
       "tags": [
-        "语音"
+        "黄金"
       ],
-      "definition": "语音合成、实时语音对话、音乐生成和音频理解相关的模型与产品。"
+      "definition": "金价与金银比、央行购金、ETF 持仓与实际利率，以及避险情绪的变化。"
     },
     {
-      "slug": "embodied",
-      "name": "具身智能",
+      "slug": "oil",
+      "name": "原油",
       "group": "field",
       "tags": [
-        "具身智能"
+        "原油"
       ],
-      "definition": "装进机器人身体里的 AI，涵盖人形机器人、具身基础模型与真实场景操控。"
+      "definition": "OPEC+ 产量政策、库存与炼厂利润、地缘冲突对油价与能源股的影响。"
     },
     {
-      "slug": "on-device",
-      "name": "端侧 AI",
+      "slug": "crypto",
+      "name": "加密资产",
       "group": "field",
       "tags": [
-        "端侧"
+        "加密货币"
       ],
-      "definition": "直接跑在手机和电脑本地的小模型、离线运行工具与端侧芯片进展。"
+      "definition": "比特币与以太坊行情、ETF 资金流、交易所与稳定币监管，以及链上风险事件。"
     },
     {
-      "slug": "open-source",
-      "name": "开源生态",
+      "slug": "real-estate",
+      "name": "房地产",
       "group": "field",
       "tags": [
-        "开源生态",
-        "开源/仓库"
+        "房地产"
       ],
-      "definition": "开放权重、可下载自部署的模型，以及开源框架和 GitHub 上走红的 AI 项目。"
+      "definition": "楼市销售与房价数据、房企债务与保交楼、地产政策与土地市场的变化。"
     },
     {
-      "slug": "engineering",
-      "name": "部署工程",
+      "slug": "banks",
+      "name": "银行",
       "group": "field",
       "tags": [
-        "部署/工程"
+        "银行"
       ],
-      "definition": "把大模型跑得更快、更省钱的工程实践：推理加速、显存优化、服务部署与基础设施。"
+      "definition": "银行净息差与资产质量、信贷投放、存款利率调整与中小金融机构风险处置。"
     },
     {
-      "slug": "data-training",
-      "name": "数据与训练",
-      "group": "field",
-      "tags": [
-        "数据/训练"
-      ],
-      "definition": "大模型的训练方法与数据工程：数据集构建、合成数据、预训练、后训练和算力成本。"
-    },
-    {
-      "slug": "safety",
-      "name": "安全对齐",
-      "group": "field",
-      "tags": [
-        "安全/对齐"
-      ],
-      "definition": "围绕模型可控与防滥用的安全研究：越狱与防御、模型行为分析、安全评测和治理框架。"
-    },
-    {
-      "slug": "mcp",
-      "name": "MCP 与工具调用",
-      "group": "field",
-      "tags": [
-        "MCP/工具调用"
-      ],
-      "definition": "让模型连上外部软件和数据的 MCP 协议、工具调用（Function Calling）及各类生态集成。"
-    },
-    {
-      "slug": "model-releases",
-      "name": "模型发布",
+      "slug": "macro-data",
+      "name": "宏观数据",
       "group": "genre",
       "tags": [
-        "模型发布"
+        "宏观数据"
       ],
-      "definition": "各家新模型发布、开源权重上线，以及重点版本的能力和价格变化。"
+      "definition": "GDP、CPI、PPI、PMI、社融与就业等官方数据的发布、修订和市场解读。"
     },
     {
-      "slug": "product-updates",
-      "name": "产品更新",
+      "slug": "earnings",
+      "name": "财报",
       "group": "genre",
       "tags": [
-        "产品更新"
+        "公司业绩"
       ],
-      "definition": "AI 应用和工具的功能上新、改版与定价调整——看谁家的产品更好用或更贵了。"
+      "definition": "上市公司与金融机构的业绩、指引、电话会要点，以及财报后的市场反应。"
     },
     {
-      "slug": "papers",
-      "name": "论文研究",
-      "group": "genre",
-      "tags": [
-        "论文/研究"
-      ],
-      "definition": "值得精读的 AI 论文与科研成果，覆盖模型架构、训练方法、能力评测和理论发现。"
-    },
-    {
-      "slug": "benchmarks",
-      "name": "评测基准",
-      "group": "genre",
-      "tags": [
-        "评测/基准"
-      ],
-      "definition": "各大模型的第三方评测成绩、榜单变动，以及评测方法本身的争议。"
-    },
-    {
-      "slug": "tutorials",
-      "name": "教程实践",
-      "group": "genre",
-      "tags": [
-        "教程/实践"
-      ],
-      "definition": "上手就能用的实操文章：提示词写法、工作流搭建、工具用法与真实踩坑经验。"
-    },
-    {
-      "slug": "opinions",
-      "name": "大佬观点",
-      "group": "genre",
-      "tags": [
-        "大佬观点"
-      ],
-      "definition": "行业关键人物的思考与交锋：创始人访谈、研究者论战与一线投资人判断。"
-    },
-    {
-      "slug": "trends",
-      "name": "现象与趋势",
-      "group": "genre",
-      "tags": [
-        "现象/趋势"
-      ],
-      "definition": "AI 正在带来的变化：新的使用方式、刚冒头的能力，以及对行业和社会的影响。"
-    },
-    {
-      "slug": "industry",
-      "name": "行业动态",
-      "group": "genre",
-      "tags": [
-        "行业动态"
-      ],
-      "definition": "AI 圈的商业大事件：融资并购、高层变动、巨头合作与竞争格局变化。"
-    },
-    {
-      "slug": "policy",
-      "name": "政策监管",
+      "slug": "regulation",
+      "name": "监管处罚",
       "group": "genre",
       "tags": [
         "政策/监管"
       ],
-      "definition": "各国关于 AI 的法规立法、算力与模型出口管制，以及全球治理动向。"
+      "definition": "监管新规、立案调查、行政处罚、市场禁入与交易所纪律处分。"
+    },
+    {
+      "slug": "monetary-policy",
+      "name": "货币政策",
+      "group": "genre",
+      "tags": [
+        "政策/监管",
+        "利率"
+      ],
+      "definition": "降准降息、公开市场操作、MLF 与 LPR 报价，以及主要央行的政策路径。"
+    },
+    {
+      "slug": "ipo-mergers",
+      "name": "IPO 与并购",
+      "group": "genre",
+      "tags": [
+        "IPO/上市",
+        "并购/融资"
+      ],
+      "definition": "新股发行与上市进展、并购重组预案与完成、私募融资与退出。"
+    },
+    {
+      "slug": "research",
+      "name": "研报评级",
+      "group": "genre",
+      "tags": [
+        "研报/评级"
+      ],
+      "definition": "券商与投行的行业深度、目标价与评级调整，以及机构仓位与资金流测算。"
     }
   ]
 }

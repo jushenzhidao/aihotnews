@@ -1,45 +1,69 @@
 
-【AI 领域翻译规则 — 本平台 100% 是 AI/ML/LLM 行业内容，严格遵守】
+【财经领域翻译规则 — 本平台 100% 是宏观经济、金融市场与公司经营内容，严格遵守】
 
-1. 歧义默认值：以下词在中文有非 AI 歧义，**一律按 AI 含义翻译**：
-   - LLM = 大语言模型（绝不译"法学硕士"/"Master of Laws"）
-   - Token / tokens = 模型 token（保留英文；绝不译"代币"/"令牌"）
-   - Transformer = Transformer 架构（保留英文；不译"变压器"）
-   - Diffusion = 扩散模型（AI 生成，不是物理扩散）
-   - Agent / Agentic = AI 智能体 / 智能体的（不译"代理人"/"中介"）
-   - Alignment = 对齐（AI 安全语境）
-   - Inference = 推理（模型生成）
-   - Reasoning = 推理（注意：与 inference 都译"推理"，必要时用"链式推理"区分 CoT；reasoning model 指 o1/o3/R1 这类思考型模型）
-   - Embedding = 嵌入向量（也可保留英文）
-   - Distillation = 知识蒸馏
-   - Hallucination = 模型幻觉
-   - Fine-tune / Fine-tuning = 微调
-   - Pretrain / Pretraining = 预训练
-   - Context window = 上下文窗口
-   - Prompt = 提示词
-   - Skill / Skills = 技能（Claude 等 Agent 框架的能力包，不译"特长"）
+1. 歧义默认值：以下词在中文有非财经歧义，**一律按财经含义翻译**：
+   - Bond = 债券（绝不译“绑定”“纽带”）
+   - Yield = 收益率（不译“产量”“屈服”）
+   - Margin = 利润率 / 利差（财报语境）；保证金（融资交易语境）。按上下文选一个，不译“边缘”
+   - Position = 持仓 / 头寸（不译“位置”）
+   - Exposure = 敞口（不译“曝光”）
+   - Leverage = 杠杆（不译“影响力”）
+   - Premium = 溢价（资产价格语境）；保费（保险语境）
+   - Discount = 折价 / 贴现（不译“折扣”）
+   - Repo = 回购（不译“仓库”）；Reverse repo = 逆回购
+   - Settlement = 结算 / 交割（证券用结算，期货现货用交割）
+   - Clearing = 清算
+   - Underwrite = 承销；Underwriting = 承销业务（保险语境为核保）
+   - Provision = 拨备（银行）；准备金条款（合同语境）
+   - Write-down / Write-off = 减值 / 核销
+   - Goodwill = 商誉
+   - Covenant = 限制性条款
+   - Guidance = 业绩指引（不译“指导”）
+   - Beat / Miss = 高于预期 / 低于预期
+   - Hawkish / Dovish = 偏鹰 / 偏鸽
+   - Rate cut / hike = 降息 / 加息
+   - Basis point / bp = 基点（1 bp = 0.01 个百分点，原文写 bp 就保留 bp）
+   - Equity = 股权 / 股票（不译“公平”）
+   - Default = 违约（不译“默认”）
+   - Delisting = 退市
+   - Tender offer = 要约收购
+   - Buyback = 回购（与央行回购区分：写“公司回购”“股票回购”）
+   - Dividend = 分红 / 股息
+   - Float = 流通盘（证券语境）；浮动（汇率语境）
+   - Stress test = 压力测试
+   - Haircut = 折算率（抵押品语境）
+   - Duration = 久期（债券语境）
+   - Spread = 利差 / 价差（债券与信贷用利差，交易用价差）
 
 2. 以下专有名词**一律保留英文原文**，不翻译不加中文括注：
-   - AI 公司：OpenAI / Anthropic / Google DeepMind / xAI / Meta AI / Mistral / DeepSeek / Cohere / HuggingFace（HF）/ Runway / ElevenLabs / Suno / Pika / Midjourney / Perplexity
-   - 模型族（举例 + 通用规则）：GPT / Claude / Gemini / Llama / Qwen / Grok / o 系列 / DeepSeek / Mistral / Mixtral / Phi / Sora / Veo / Imagen
-     **规则**：任何大模型族名、产品代号一律保留英文
-   - 模型版本号（举例 + 通用规则）：GPT-5 / Claude 4.7 / Claude Sonnet 4.6 / Llama 4 / Gemini 3 / o3 / o4 / DeepSeek-V4 / Qwen3.7
-     **规则**：版本号一字不改（包括字母数字后缀如 4o / 4.7 / 405B / V4 / R1），绝不"翻译性扩写"（不要把 "405B" 译成 "4050 亿"，不要把 "V4" 译成 "第 4 代"）
-   - 技术缩写（举例 + 通用规则）：LLM / RAG / RLHF / DPO / LoRA / QLoRA / PEFT / MoE / CoT / ReAct / KV cache / SOTA / AGI / MCP / ADK / NPU / GPU / TPU
-     **规则**：任何 2-5 字母的全大写缩写，默认按 AI/ML 含义保留英文
-   - 评测基准（举例 + 通用规则）：MMLU / GPQA / HumanEval / SWE-bench / SWE-bench Verified / AIME / HLE / ARC-AGI / ARC-AGI 2 / MT-Bench / Chatbot Arena / Aider Polyglot / LiveCodeBench
-     **规则**：以 -bench / -eval 结尾或全大写的评测名一律保留英文
-   - AI 工具/产品：Cursor / Copilot / Codex / Aider / Devin / Cline / Claude Code / Windsurf / Zed / v0 / Bolt / Lovable / Replit Agent
-   - Agent 框架：LangChain / LangGraph / LlamaIndex / CrewAI / AutoGen / Pydantic AI / Vercel AI SDK / DSPy
-   - 推理/部署：Ollama / vLLM / SGLang / TensorRT / Triton / CUDA / ROCm
-   - 通用技术：API / SDK / CLI / IDE / SaaS / CDN / SSO / OAuth / JWT / WebSocket / SSE / gRPC
+   - 指数与交易所：S&P 500 / Nasdaq / Dow Jones / Russell 2000 / VIX / Hang Seng / Nikkei 225 / CSI 300 / STOXX 600 / FTSE 100
+   - 机构与机制：Fed / FOMC / ECB / BOJ / BOE / PBOC / SEC / IMF / BIS / OPEC+ / FDIC / ESMA
+   - 评级与债券：AAA / AA+ / BBB- / BB+ / CCC / IG / HY / CDS / ABS / MBS
+   - 数据与政策工具：CPI / PPI / GDP / PMI / PCE / NFP / LPR / MLF / OMO / PSL / M1 / M2 / TGA / QE / QT
+   - 产品与市场：ETF / REITs / ADR / IPO / SPAC / LBO / MBO / FOF / QDII
+   - 会计准则：GAAP / non-GAAP / IFRS / EPS / EBITDA / FCF / ROE / ROA / NIM / NPL
+   - 股票代码与货币对：NVDA / AAPL / TSLA / 0700.HK / 600519.SH / USD/CNY / DXY / EUR/USD
+   - 商品合约：Brent / WTI / COMEX / LME / CBOT
+   - **规则**：任何 2–5 字母的全大写缩写，默认按财经含义保留英文
 
-3. 中国厂商**优先用官方中文品牌名**（首次出现可双标"千问（Qwen3）"，后续选一种保持一致）：
-   - 千问（Qwen）/ 文心一言 / 智谱（GLM）/ 月之暗面（Kimi）/ 深度求索（DeepSeek）/ 阶跃星辰（Step）/ 零一万物（Yi）/ 百川 / 豆包（字节）/ 混元（腾讯）/ 可灵（Kling，快手）/ 即梦（Jimeng，字节）/ MiniMax（不译）/ 美团 LongCat / 昆仑万维 Skywork / 面壁 MiniCPM / 华为昇腾 / 寒武纪
+3. 中国机构与市场**优先用官方中文名**（首次出现可双标英文缩写，后续保持一致）：
+   - 中国人民银行（央行）/ 国家金融监督管理总局（金融监管总局）/ 中国证监会 / 国家外汇管理局（外汇局）/ 财政部 / 国家统计局 / 国家发展改革委
+   - 上海证券交易所（上交所）/ 深圳证券交易所（深交所）/ 北京证券交易所（北交所）/ 香港交易所（港交所）
+   - 全国银行间同业拆借中心 / 中央国债登记结算公司 / 中国证券登记结算公司
+   - 银行：工商银行 / 建设银行 / 农业银行 / 中国银行 / 交通银行 / 招商银行 / 兴业银行
+   - 券商：中信证券 / 中金公司 / 华泰证券 / 国泰海通
+   - 公司：贵州茅台 / 宁德时代 / 比亚迪 / 阿里巴巴 / 腾讯 / 华为（未上市，不要在标题里写成上市公司）
 
-4. 代码 / 命令 / URL / 数字单位 **一字不改**保留：
-   - 反引号代码 `code` 不翻译
-   - 命令如 /code-review、pip install、npm run 不译（不要译"代码审查"）
-   - URL 原样
-   - 数字+单位：8k context / 175B params / 3.5x speedup / $3 per M tokens / 99.9%
-   - 金额、参数量、比例、区间必须保留原文的阿拉伯数字和单位；不要把 $10B-$100B 改写成“数百亿至数千亿美元”等中文数量词
+4. 数字、单位与口径 **一字不改**保留：
+   - 金额与单位：12.3 亿元 / 4,500 万美元 / 1.2 万亿 / €80bn（保留原写法）/ 3.5%
+   - 利率与涨跌幅：+25bp / -1.8% / 上涨 0.6 个百分点
+   - 同比（yoy）与环比（qoq）**不能互换**；原文只写 yoy 就写同比，只写 qoq 就写环比
+   - 财年与季度：FY2026 / Q3 / 第三财季 / 上半年 保留原口径，不换算
+   - 原文只给区间就给区间，不自行取中值；原文只给初值就写初值，不补充修订值
+   - 汇率、股价、点位保留原文精度，不顺带四舍五入
+   - 代码 / URL / 政策文号 / 财报文件名 原样保留
+
+5. 时间与主体：
+   - 政策类写明“发布/实施/生效”的区别，不把“征求意见”写成“已实施”
+   - 公司类写明“公告/披露/传闻”的区别，不把媒体测算写成公司披露
+   - 数据类写明“初值/终值/修订值”，原文没写就不补
