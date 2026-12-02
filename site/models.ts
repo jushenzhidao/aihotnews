@@ -35,16 +35,25 @@ export const PRESETS: Record<string, ModelPreset> = {
     service: "dashscope", model: "qwen3.8-flash", baseUrlEnv: "DASHSCOPE_BASE_URL", apiKeyEnv: "DASHSCOPE_API_KEY",
     extra: { enable_thinking: false }, jsonMode: true,
   },
-  // 本站的兜底：另一个网关（agent2api）上的 Qwen3.8-Flash，用独立的 FALLBACK_* 地址与密钥。
-  // primary 走 duck 的 claude-haiku-5-5，两者不同上游，网关级故障才不会一起挂。
-  // 只在 primary 超时/上游不可用时接管（providers/llm.ts 的 chatJson），不会因内容过滤而切换。
+  // 主力一：duck 上的 Claude Haiku 5.5，写稿与快判。输出可能带 ```json 围栏，providers/llm.ts:80 会剥掉。
+  "duck-haiku": {
+    service: "duck", model: "claude-haiku-5-5", baseUrlEnv: "DUCK_BASE_URL", apiKeyEnv: "DUCK_API_KEY",
+    extra: {}, jsonMode: true,
+  },
+  // 主力二：duck 上的 GPT-6 Luna，判断类（评分、结构、归组、周月报总述）更果断，JSON 也更干净。
+  "duck-luna": {
+    service: "duck", model: "gpt-6-luna", baseUrlEnv: "DUCK_BASE_URL", apiKeyEnv: "DUCK_API_KEY",
+    extra: {}, jsonMode: true,
+  },
+  // 兜底：另一个网关（agent2api）上的 Qwen3.8-Flash，独立地址与密钥，与 duck 不同上游。
+  // 只在 primary 超时/上游不可用时接管（providers/llm.ts 的 chatJson），内容过滤不会触发切换。
   "qwen3.8-flash-fallback": {
     service: "qwen", model: "Qwen3.8-Flash", baseUrlEnv: "FALLBACK_BASE_URL", apiKeyEnv: "FALLBACK_API_KEY",
     extra: { enable_thinking: false }, jsonMode: true,
     fallbackFor: {
-      prefilter: "default", score: "default", understand: "default", summarize: "default",
-      wording: "default", structure: "default", group: "default", groupReview: "default",
-      digest: "default", report: "default", translate: "default", feedback: "default",
+      prefilter: "duck-haiku", score: "duck-luna", understand: "duck-haiku", summarize: "duck-haiku",
+      wording: "duck-haiku", structure: "duck-luna", group: "duck-luna", groupReview: "duck-luna",
+      digest: "duck-haiku", report: "duck-luna", translate: "duck-haiku", feedback: "duck-haiku",
     },
   },
   "mimo-v2.6-flash": {
@@ -61,4 +70,17 @@ export const PRESETS: Record<string, ModelPreset> = {
  * 每一步默认用的模型（步骤见后台“模型与评测”页），值是上面的名字或 default。没写的步骤用 default。
  * 例：{ score: "glm-5.3-flash-selection", groupReview: "mimo-v2.6-flash" }
  */
-export const DEFAULTS: Record<string, string> = {};
+export const DEFAULTS: Record<string, string> = {
+  prefilter: "duck-haiku",
+  score: "duck-luna",
+  understand: "duck-haiku",
+  summarize: "duck-haiku",
+  wording: "duck-haiku",
+  structure: "duck-luna",
+  group: "duck-luna",
+  groupReview: "duck-luna",
+  digest: "duck-haiku",
+  report: "duck-luna",
+  translate: "duck-haiku",
+  feedback: "duck-haiku",
+};
