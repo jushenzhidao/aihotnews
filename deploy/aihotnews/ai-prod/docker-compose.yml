@@ -1,0 +1,95 @@
+# 财经热点（aihotnews）在 ai-prod 的编排。
+# 镜像由 GitHub Release 产出并推到 ghcr.io；这里钉版本，不构建、不用 latest。
+# 宿主机 nginx 反代 127.0.0.1:39700，公网入口 caijing.1task.cn。
+name: aihotnews
+
+x-app: &app
+  image: ghcr.io/jushenzhidao/aihotnews:0.1.2
+  restart: unless-stopped
+  environment:
+    TZ: Asia/Shanghai
+
+x-backend: &backend
+  <<: *app
+  env_file: .env
+  environment: &backend-env
+    NODE_ENV: production
+    DATABASE_URL: postgres://aihot:${POSTGRES_PASSWORD}@db:5432/aihot
+    AIHOT_DATA_DIR: /data
+    API_BASE_URL: http://api:3001
+    INGEST_RATE_LIMIT: ${INGEST_RATE_LIMIT:-10}
+    TZ: Asia/Shanghai
+    # ai-prod 没有 IPv6 出口，但 DNS 会同时返回 A/AAAA。Node 默认的双栈自动选择
+    # 在这里会挂在 IPv6 上直到 connect timeout（UND_ERR_CONNECT_TIMEOUT），
+    # 央行、统计局、东方财富三个源因此抓不到。关掉自动选择即按解析顺序走 IPv4。
+    NODE_OPTIONS: --no-network-family-autoselection
+  volumes:
+    - data:/data
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: aihot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: aihot
+      TZ: Asia/Shanghai
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aihot -d aihot"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  # 迁移 + 首次导入示范信源，跑完即退出；api/worker 等它成功才起。
+  setup:
+    <<: *backend
+    restart: "no"
+    command: ["sh", "-c", "node scripts/migrate.ts && node scripts/seed.ts"]
+
+  api:
+    <<: *backend
+    command: ["node", "apps/api/src/main.ts"]
+    environment:
+      <<: *backend-env
+      API_HOST: 0.0.0.0
+      API_PORT: "3001"
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+  worker:
+    <<: *backend
+    command: ["node", "apps/worker/src/main.ts"]
+    # 让 worker 把备份和付费调用排完（STOP_TIMEOUT_MS，470s）再关库。
+    stop_grace_period: 515s
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+  web:
+    <<: *app
+    command: ["node", "apps/web/server.ts"]
+    environment:
+      NODE_ENV: production
+      API_BASE_URL: http://api:3001
+      SITE_URL: ${SITE_URL}
+      TRUST_PROXY: "true"
+      WEB_HOST: 0.0.0.0
+      WEB_PORT: "3000"
+      TZ: Asia/Shanghai
+    # 只绑回环，公网一律走宿主机 nginx。
+    ports:
+      - "127.0.0.1:39700:3000"
+    depends_on:
+      api:
+        condition: service_started
+
+volumes:
+  db: {}
+  data: {}
