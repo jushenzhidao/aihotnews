@@ -4,7 +4,8 @@ name: aihot
 
 x-app: &app
   build: .
-  image: aihot-app
+  # 默认本地构建；设置 AIHOT_IMAGE=ghcr.io/jushenzhidao/aihotnews:v0.1.2 后可直接 pull 发布镜像。
+  image: ${AIHOT_IMAGE:-aihot-app}
   restart: unless-stopped
 
 x-backend: &backend

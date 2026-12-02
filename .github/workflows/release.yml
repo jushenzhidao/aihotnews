@@ -18,6 +18,8 @@ on:
 
 permissions:
   contents: write
+  # 推 ghcr.io 镜像
+  packages: write
 
 # 同一分支/同一 tag 的发版串行执行：并发会让两个进程读到同一个最新 tag，各自自增成两个版本。
 concurrency:
@@ -128,6 +130,31 @@ jobs:
             printf -- '- 无代码变更\n' >> release-notes.md
           fi
           cat release-notes.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 构建并推送镜像
+        if: steps.ver.outputs.skip != '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.ver.outputs.tag }}
+          MODE: ${{ steps.ver.outputs.mode }}
+        run: |
+          set -euo pipefail
+          IMAGE="$(printf 'ghcr.io/%s' "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]')"
+          VERSION="${TAG#v}"
+          SHA="$(git rev-parse --short=7 HEAD)"
+
+          # latest 只在“这次是最新版本”时移动：补发旧 tag 不能把 latest 退回去。
+          NEWEST="$(git tag -l 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n1 || true)"
+          if [ "$MODE" = auto ] || [ "$TAG" = "$NEWEST" ]; then LATEST=1; else LATEST=0; fi
+
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker build -t "$IMAGE:$VERSION" -t "$IMAGE:sha-$SHA" .
+          if [ "$LATEST" = 1 ]; then docker tag "$IMAGE:$VERSION" "$IMAGE:latest"; fi
+
+          docker push "$IMAGE:$VERSION"
+          docker push "$IMAGE:sha-$SHA"
+          if [ "$LATEST" = 1 ]; then docker push "$IMAGE:latest"; fi
+          echo "已推送 $IMAGE:$VERSION（latest=$LATEST）" >> "$GITHUB_STEP_SUMMARY"
 
       - name: 创建 tag（仅自动模式）
         if: steps.ver.outputs.mode == 'auto' && steps.ver.outputs.skip != '1'
