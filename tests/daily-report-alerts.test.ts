@@ -2,11 +2,14 @@ import "./setup.ts";
 import assert from "node:assert/strict";
 import { after, before, beforeEach, test } from "node:test";
 import { beijingAt } from "@aihot/contracts/time";
+import { EDITION_TIMES } from "@aihot/site";
 import { closeDb, sql } from "@aihot/backend/db";
 import { getBoss, stopBoss } from "@aihot/backend/jobs/queue";
 import { checkAlerts, collectFindings } from "@aihot/backend/operations/alerts";
 
 const at = (date: string, time = "10:00") => beijingAt(date, time).getTime();
+/** 站点日报出刊前的一分钟，用来断言“今天这一期还没到应出时间”。 */
+const beforeDaily = (date: string) => { const [h, m] = EDITION_TIMES.daily.split(":").map(Number); return at(date, `${String(h).padStart(2, "0")}:${String(m - 1).padStart(2, "0")}`); };
 const key = (date: string) => `report.daily:${date}`;
 const daily = (keys: string[]) => keys.filter(k => k.startsWith("report.daily"));
 async function report(date: string) {
@@ -41,7 +44,7 @@ test("midnight preserves a missing edition; each date recovers only when its rep
 test("recent gap detection uses report activity and each edition's overdue time", async () => {
   await sql`INSERT INTO job_runs(job,started_at,status) VALUES('reports.compose',${new Date(at("2026-10-05"))},'failed')`;
   await report("2026-10-06");
-  const findings = await collectFindings(at("2026-10-07", "09:59"));
+  const findings = await collectFindings(beforeDaily("2026-10-07"));
   assert.deepEqual(daily(findings.map(f => f.key)), [key("2026-10-05")]);
   await report("2026-09-01");
   assert.deepEqual(daily((await collectFindings(at("2026-10-07"))).map(f => f.key)),
